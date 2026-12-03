@@ -1,4 +1,23 @@
-# Google AI Studio Enhanced
+# Google AI Studio Enhanced (Fork)
+
+> 基于 [Duoduo23333333/Google-AI-Studio-Enhanced](https://github.com/Duoduo23333333/Google-AI-Studio-Enhanced) 修改增强，适配新版 Google AI Studio（`ms-scroll-rail`）。
+
+## 本 Fork 新增与改进
+
+- **浅蓝色高亮主题**：替换原深/浅色模式下的青色高亮与用户气泡为浅蓝色系，并消除新版用户消息双层嵌套与吸顶遮挡（`position: sticky`）。
+- **新版目录完整适配（`ms-scroll-rail`）**：自动去除 `Jump to:` 前缀、修复目录点击跳偏与缝隙误触、移除滚动动效并支持窄窗口自适应。
+- **目录快捷批量删除（油猴脚本版）**：悬停任意目录项右侧出现删除按钮，点击确认后可逆序删除该节点及其后的全部回复（带进度提示与中途取消）。
+
+## 安装方式（二选一）
+
+1. **油猴 / 暴力猴安装（推荐，含目录快捷批量删除功能）**  
+   点击直接安装：[google-ai-studio-enhanced.user.js](https://raw.githubusercontent.com/zz-angyang/Google-AI-Studio-Enhanced/main/google-ai-studio-enhanced.user.js)
+
+2. **Stylus 安装（纯 CSS 样式版）**  
+   点击直接安装：[style.user.css](https://raw.githubusercontent.com/zz-angyang/Google-AI-Studio-Enhanced/main/style.user.css)
+
+---
+
 
 ## 使用方法(二选一)
 
