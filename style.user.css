@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Google AI Studio 增强&美化 (Markdown优化/对话目录/侧边栏重排)
 @namespace      github.com/zz-angyang
-@version        1.2.0
+@version        1.2.1
 @description    1. 浅蓝色主题区分User/Model背景（取消用户消息吸顶与双层嵌套）；2. 适配新版 ms-scroll-rail 对话目录，支持快速跳转与窗口化自适应；3. Markdown 全面优化；4. 右侧边栏重构，常用功能卡片化并置顶；5. 适配输入框与设置面板，节省页面空间。（油猴版额外支持目录快捷批量删除）
 @author         Duoduo23333333, zz-angyang
 @license        MIT

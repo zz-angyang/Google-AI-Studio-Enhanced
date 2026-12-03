@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name Google AI Studio 增强&美化 (Markdown优化/对话目录/侧边栏重排)
 // @namespace github.com/Duoduo23333333
-// @version 1.2.0
-// @description 1. 明确区分User/Model背景；2. 对话内目录，快速跳转到前某句，支持快捷删除该节点及之后所有回复；3. Markdown 全面优化（解决了原版排版/可读性差的问题：间距、字重、颜色调整；代码块内应用编程字体）；4. 右侧边栏重构，常用功能卡片化并置顶；5. 适配输入框与设置面板，节省页面空间。
+// @version 1.2.1
+// @description 1. 明确区分User/Model背景；2. 对话内目录，快速跳转到前某句，支持快捷删除该节点及之后所有回复；3. Markdown 全面优化（解决了原版排版/可读性差的问题：间距、字重、颜色调整；代码块内应用编程字体）；4. 右侧边栏重构，常用功能卡片化并置顶；5. 适配输入框与设置面板，节省页面空间；6. 自动跳过 Google 重定向声明页。
 // @author Duoduo23333333
 // @homepageURL https://github.com/zz-angyang/Google-AI-Studio-Enhanced
 // @supportURL https://github.com/zz-angyang/Google-AI-Studio-Enhanced/issues
@@ -11,11 +11,37 @@
 // @run-at document-start
 // @match https://aistudio.google.com/prompts*
 // @match https://aistudio.google.com/app/prompts*
+// @match https://www.google.com/url*
+// @match https://google.com/url*
 // @downloadURL https://raw.githubusercontent.com/zz-angyang/Google-AI-Studio-Enhanced/main/google-ai-studio-enhanced.user.js
 // @updateURL https://raw.githubusercontent.com/zz-angyang/Google-AI-Studio-Enhanced/main/google-ai-studio-enhanced.user.js
 // ==/UserScript==
 
 (function() {
+    // =========================================================================
+    // 模块零：自动跳过 Google 重定向声明页 (google.com/url)
+    // =========================================================================
+    function extractGoogleRedirectUrl(rawHref) {
+        try {
+            const parsed = new URL(rawHref, location.href);
+            if (!/^(www\.)?google\.com$/i.test(parsed.hostname) || parsed.pathname !== "/url") {
+                return null;
+            }
+            const target = parsed.searchParams.get("q") || parsed.searchParams.get("url");
+            return target && /^https?:\/\//i.test(target) ? target : null;
+        } catch {
+            return null;
+        }
+    }
+
+    if (/^(www\.)?google\.com$/i.test(location.hostname) && location.pathname === "/url") {
+        const target = extractGoogleRedirectUrl(location.href);
+        if (target) {
+            location.replace(target);
+        }
+        return;
+    }
+
 let css = `
 
 
@@ -1520,6 +1546,20 @@ if (typeof GM_addStyle !== "undefined") {
 
         window.addEventListener("scroll", hideDeleteBtnNow, true);
         window.addEventListener("resize", hideDeleteBtnNow);
+
+        // 在 AI Studio 页内点击或中键打开 google.com/url 外链时直接解包为目标地址
+        const unwrapLinkOnEvent = (e) => {
+            const target = e.target;
+            if (!(target instanceof Element)) return;
+            const anchor = target.closest('a[href*="google.com/url"]');
+            if (!anchor) return;
+            const realUrl = extractGoogleRedirectUrl(anchor.href);
+            if (realUrl) {
+                anchor.href = realUrl;
+            }
+        };
+        document.addEventListener("click", unwrapLinkOnEvent, true);
+        document.addEventListener("auxclick", unwrapLinkOnEvent, true);
     }
 
     if (document.readyState === "loading") {
